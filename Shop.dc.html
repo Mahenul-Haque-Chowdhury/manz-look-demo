@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="./image-slot.js"></script>
+<style>
+  body{margin:0;background:#F7F3EC;}
+  *{box-sizing:border-box;}
+  ::selection{background:#141311;color:#F7F3EC;}
+  @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+  @keyframes slideUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+
+  .mobile-menu-btn{display:none;}
+  .mobile-filter-btn{display:none;}
+  .mobile-search-btn{display:none;}
+  .mobile-search-row{display:none;}
+  @media (max-width:900px){
+    .hdr-search-wrap{display:none !important;}
+    .hdr-track{display:none !important;}
+    .hdr-call{display:none !important;}
+    .mobile-menu-btn{display:flex !important;}
+    .mobile-search-btn{display:flex !important;}
+    .mobile-search-row{display:block !important;}
+    .hdr-inner{padding:12px 16px !important;}
+
+    .shop-layout{grid-template-columns:1fr !important;gap:0 !important;padding:16px 16px 70px !important;}
+    .shop-aside{display:none !important;}
+    .mobile-filter-btn{display:flex !important;align-items:center;justify-content:center;gap:8px;width:100%;border:1.5px solid #141311;border-radius:8px;padding:12px;font-size:13.5px;font-weight:700;margin-bottom:18px;cursor:pointer;background:#fff;}
+    .product-grid{grid-template-columns:repeat(2,1fr) !important;gap:12px !important;}
+    .product-grid div[style*="padding:20px 20px 22px"]{padding:12px 12px 14px !important;}
+    .breadcrumb-pad{padding-left:16px !important;padding-right:16px !important;}
+
+    .wa-fab{width:50px !important;height:50px !important;bottom:16px !important;right:16px !important;}
+    .wa-fab svg{width:24px !important;height:24px !important;}
+  }
+  @media (max-width:480px){
+    .product-grid{grid-template-columns:1fr 1fr !important;gap:10px !important;}
+  }
+</style>
+</helmet>
+
+<div style="font-family:'Manrope',sans-serif;background:#F7F3EC;color:#141311;min-height:100vh;">
+
+  <header style="position:sticky;top:0;z-index:40;background:rgba(247,243,236,0.94);backdrop-filter:blur(10px);border-bottom:1px solid rgba(20,19,17,0.1);">
+    <div class="hdr-inner" style="max-width:1360px;margin:0 auto;padding:16px 24px;display:flex;align-items:center;justify-content:space-between;gap:14px;">
+      <a href="Manz Look Homepage.dc.html" style="display:flex;align-items:center;gap:2px;text-decoration:none;flex-shrink:0;">
+        <div style="background:#141311;color:#F7F3EC;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:20px;letter-spacing:0.06em;padding:8px 10px;border-radius:4px;">MANZ</div>
+        <div style="font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:20px;letter-spacing:0.06em;color:#141311;padding:8px 4px;">LOOK</div>
+      </a>
+      <div class="hdr-search-wrap" style="display:flex;align-items:center;gap:9px;background:#fff;border:1px solid rgba(20,19,17,0.14);border-radius:8px;padding:9px 14px;width:340px;max-width:40vw;">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" style="flex-shrink:0;"><circle cx="11" cy="11" r="7" stroke="#6b6660" stroke-width="1.8"/><line x1="21" y1="21" x2="16.5" y2="16.5" stroke="#6b6660" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <input placeholder="Search products…" style="border:none;outline:none;background:transparent;font-family:inherit;font-size:13.5px;color:#141311;width:100%;min-width:0;"/>
+      </div>
+      <div style="display:flex;align-items:center;gap:20px;flex-shrink:0;">
+        <span class="hdr-track" style="font-size:13px;font-weight:600;color:#141311;cursor:pointer;white-space:nowrap;border:1.5px solid #141311;border-radius:6px;padding:8px 14px;">Track Order</span>
+        <a href="tel:01887833589" class="hdr-call" style="display:flex;align-items:center;gap:6px;text-decoration:none;color:#141311;white-space:nowrap;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M6.6 10.8c1.4 2.8 3.8 5.2 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z" fill="#141311"/></svg>
+          <span style="font-size:13px;font-weight:600;">01887-833589</span>
+        </a>
+        <div class="mobile-search-btn" onClick="{{ toggleMobileSearch }}" style="align-items:center;justify-content:center;width:40px;height:40px;cursor:pointer;flex-shrink:0;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke="#141311" stroke-width="1.8"/><line x1="21" y1="21" x2="16.5" y2="16.5" stroke="#141311" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </div>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" style="cursor:pointer;flex-shrink:0;"><path d="M6 8h12l-1 12H7L6 8z" stroke="#141311" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 8V6a3 3 0 016 0v2" stroke="#141311" stroke-width="1.8"/></svg>
+        <div class="mobile-menu-btn" onClick="{{ toggleFilters }}" style="align-items:center;justify-content:center;width:40px;height:40px;cursor:pointer;flex-shrink:0;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M4 6h16M7 12h10M10 18h4" stroke="#141311" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </div>
+      </div>
+    </div>
+    <sc-if value="{{ mobileSearchOpen }}" hint-placeholder-val="{{ false }}">
+      <div class="mobile-search-row" style="padding:0 16px 14px;">
+        <div style="display:flex;align-items:center;gap:9px;background:#fff;border:1px solid rgba(20,19,17,0.14);border-radius:8px;padding:11px 14px;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" style="flex-shrink:0;"><circle cx="11" cy="11" r="7" stroke="#6b6660" stroke-width="1.8"/><line x1="21" y1="21" x2="16.5" y2="16.5" stroke="#6b6660" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <input autofocus placeholder="Search products…" style="border:none;outline:none;background:transparent;font-family:inherit;font-size:14px;color:#141311;width:100%;min-width:0;"/>
+        </div>
+      </div>
+    </sc-if>
+  </header>
+
+  <div class="breadcrumb-pad" style="max-width:1360px;margin:0 auto;padding:20px 32px 0;font-size:13px;color:#6b6660;">
+    <a href="Manz Look Homepage.dc.html" style="color:#6b6660;text-decoration:none;">Home</a> / <span style="color:#141311;font-weight:600;">Shop</span>
+  </div>
+
+  <div class="shop-layout" style="max-width:1360px;margin:0 auto;padding:24px 32px 90px;display:grid;grid-template-columns:240px 1fr;gap:44px;align-items:start;">
+
+    <div class="mobile-filter-btn" onClick="{{ toggleFilters }}">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M4 6h16M7 12h10M10 18h4" stroke="#141311" stroke-width="1.8" stroke-linecap="round"/></svg>
+      Filter &amp; Sort
+    </div>
+
+    <aside class="shop-aside" style="position:sticky;top:88px;">
+      <div style="font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:20px;margin-bottom:22px;">All Products</div>
+      <div style="border-top:1px solid rgba(20,19,17,0.1);padding-top:18px;">
+        <div style="font-size:12px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:#6b6660;margin-bottom:14px;">Category</div>
+        <div style="display:flex;flex-direction:column;gap:11px;">
+          <label style="display:flex;align-items:center;gap:9px;cursor:pointer;font-size:13.5px;font-weight:600;">
+            <input type="checkbox" checked="{{ isSelected('All') }}" onChange="{{ toggleCategory('All') }}" style="width:15px;height:15px;accent-color:#141311;"/>
+            All Products
+          </label>
+          <sc-for list="{{ categories }}" as="cat" hint-placeholder-count="12">
+            <label style="display:flex;align-items:center;gap:9px;cursor:pointer;font-size:13.5px;">
+              <input type="checkbox" checked="{{ isSelected(cat) }}" onChange="{{ toggleCategory(cat) }}" style="width:15px;height:15px;accent-color:#141311;"/>
+              {{ cat }}
+            </label>
+          </sc-for>
+        </div>
+      </div>
+      <div style="border-top:1px solid rgba(20,19,17,0.1);margin-top:24px;padding-top:18px;">
+        <div style="font-size:12px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:#6b6660;margin-bottom:14px;">Availability</div>
+        <label style="display:flex;align-items:center;gap:9px;cursor:pointer;font-size:13.5px;">
+          <input type="checkbox" checked="{{ onSaleOnly }}" onChange="{{ toggleSaleOnly }}" style="width:15px;height:15px;accent-color:#141311;"/>
+          On Sale Only
+        </label>
+      </div>
+    </aside>
+
+    <sc-if value="{{ filtersOpen }}" hint-placeholder-val="{{ false }}">
+      <div style="position:fixed;inset:0;z-index:110;background:rgba(10,9,8,0.55);animation:fadeIn .2s ease;" onClick="{{ toggleFilters }}">
+        <div style="position:absolute;top:0;right:0;bottom:0;width:82%;max-width:340px;background:#F7F3EC;box-shadow:-10px 0 40px rgba(0,0,0,0.25);padding:22px 22px 30px;overflow-y:auto;animation:slideUp .25s ease;" onClick="{{ stopProp }}">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:22px;">
+            <span style="font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:19px;">Filter &amp; Sort</span>
+            <span onClick="{{ toggleFilters }}" style="cursor:pointer;font-size:26px;line-height:1;color:#6b6660;padding:4px 8px;">×</span>
+          </div>
+          <div style="margin-bottom:22px;">
+            <div style="font-size:12px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:#6b6660;margin-bottom:12px;">Sort by</div>
+            <select onChange="{{ setSort }}" value="{{ sortBy }}" style="width:100%;border:1.5px solid rgba(20,19,17,0.15);background:#fff;padding:12px 14px;font-size:14px;font-family:inherit;font-weight:600;border-radius:6px;cursor:pointer;">
+              <option value="featured">Featured</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+              <option value="name-asc">Name: A to Z</option>
+            </select>
+          </div>
+          <div style="border-top:1px solid rgba(20,19,17,0.1);padding-top:18px;">
+            <div style="font-size:12px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:#6b6660;margin-bottom:14px;">Category</div>
+            <div style="display:flex;flex-direction:column;gap:14px;">
+              <label style="display:flex;align-items:center;gap:9px;cursor:pointer;font-size:14.5px;font-weight:600;">
+                <input type="checkbox" checked="{{ isSelected('All') }}" onChange="{{ toggleCategory('All') }}" style="width:17px;height:17px;accent-color:#141311;"/>
+                All Products
+              </label>
+              <sc-for list="{{ categories }}" as="cat" hint-placeholder-count="12">
+                <label style="display:flex;align-items:center;gap:9px;cursor:pointer;font-size:14.5px;">
+                  <input type="checkbox" checked="{{ isSelected(cat) }}" onChange="{{ toggleCategory(cat) }}" style="width:17px;height:17px;accent-color:#141311;"/>
+                  {{ cat }}
+                </label>
+              </sc-for>
+            </div>
+          </div>
+          <div style="border-top:1px solid rgba(20,19,17,0.1);margin-top:22px;padding-top:18px;">
+            <div style="font-size:12px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:#6b6660;margin-bottom:14px;">Availability</div>
+            <label style="display:flex;align-items:center;gap:9px;cursor:pointer;font-size:14.5px;">
+              <input type="checkbox" checked="{{ onSaleOnly }}" onChange="{{ toggleSaleOnly }}" style="width:17px;height:17px;accent-color:#141311;"/>
+              On Sale Only
+            </label>
+          </div>
+          <button onClick="{{ toggleFilters }}" style="width:100%;margin-top:26px;background:#141311;color:#F7F3EC;border:none;padding:15px;font-size:14px;font-weight:700;letter-spacing:0.03em;cursor:pointer;border-radius:6px;">Show {{ resultCount }} Results</button>
+        </div>
+      </div>
+    </sc-if>
+
+    <main>
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:28px;flex-wrap:wrap;gap:14px;">
+        <span style="font-size:13.5px;color:#6b6660;">{{ resultCount }} products</span>
+        <div style="display:flex;align-items:center;gap:10px;">
+          <span style="font-size:13px;font-weight:600;color:#6b6660;">Sort by</span>
+          <select onChange="{{ setSort }}" value="{{ sortBy }}" style="border:1.5px solid rgba(20,19,17,0.15);background:#fff;padding:9px 14px;font-size:13.5px;font-family:inherit;font-weight:600;border-radius:6px;cursor:pointer;">
+            <option value="featured">Featured</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+            <option value="name-asc">Name: A to Z</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="product-grid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:26px;">
+        <sc-for list="{{ visibleProducts }}" as="p" hint-placeholder-count="9">
+          <div style="background:#fff;border:1px solid rgba(20,19,17,0.07);box-shadow:0 1px 2px rgba(20,19,17,0.04);transition:box-shadow .25s,transform .25s;border-radius:14px;overflow:hidden;" class="product-card" style-hover="box-shadow:0 22px 40px rgba(20,19,17,0.13);transform:translateY(-5px);">
+            <div style="position:relative;aspect-ratio:3/4;overflow:hidden;background:#EFEAE0;">
+              <image-slot id="shop-{{ p.id }}" shape="rect" placeholder="{{ p.name }}" style="width:100%;height:100%;"></image-slot>
+              <sc-if value="{{ p.discount }}" hint-placeholder-val="{{ true }}">
+                <span style="position:absolute;top:14px;left:14px;background:#141311;color:#F7F3EC;font-size:11px;font-weight:700;padding:5px 10px;letter-spacing:0.03em;border-radius:5px;">-{{ p.discount }}%</span>
+              </sc-if>
+            </div>
+            <div style="padding:20px 20px 22px;">
+              <div style="font-size:11px;font-weight:700;color:#6b6660;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:8px;">{{ p.category }}</div>
+              <div style="font-size:15.5px;font-weight:600;margin-bottom:12px;line-height:1.35;color:#141311;">{{ p.name }}</div>
+              <div style="display:flex;align-items:baseline;gap:9px;margin-bottom:18px;">
+                <span style="font-size:17px;font-weight:700;color:#141311;">Tk. {{ p.price }}</span>
+                <sc-if value="{{ p.originalPrice }}" hint-placeholder-val="{{ true }}">
+                  <span style="font-size:13px;color:#a39c8f;text-decoration:line-through;">Tk. {{ p.originalPrice }}</span>
+                </sc-if>
+              </div>
+              <button onClick="{{ openOrder(p) }}" style="width:100%;background:#141311;color:#F7F3EC;border:none;padding:17px;font-size:14.5px;font-weight:700;letter-spacing:0.04em;text-transform:uppercase;cursor:pointer;transition:background .2s;border-radius:6px;display:flex;align-items:center;justify-content:center;gap:9px;" style-hover="background:#2b2926;">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M6 8h12l-1 12H7L6 8z" stroke="#F7F3EC" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 8V6a3 3 0 016 0v2" stroke="#F7F3EC" stroke-width="1.8"/></svg>
+                Add to Cart
+              </button>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+
+      <sc-if value="{{ noResults }}" hint-placeholder-val="{{ false }}">
+        <div style="text-align:center;padding:80px 0;color:#6b6660;font-size:15px;">No products match your filters.</div>
+      </sc-if>
+    </main>
+  </div>
+
+  <footer style="background:#141311;color:#F7F3EC;padding:36px 32px;text-align:center;font-size:12.5px;color:#71695c;">
+    © 2026 Manz Look. All rights reserved. &nbsp;•&nbsp; Powered by ZTEC Group
+  </footer>
+
+  <a href="https://wa.me/8801887833589" target="_blank" rel="noopener" class="wa-fab" style="position:fixed;bottom:26px;right:26px;z-index:90;width:58px;height:58px;background:#25D366;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 22px rgba(20,19,17,0.3);text-decoration:none;transition:transform .2s;" style-hover="transform:scale(1.08);">
+    <svg width="30" height="30" viewBox="0 0 32 32" fill="none"><path d="M16 3C9 3 3.3 8.7 3.3 15.7c0 2.5.7 4.8 1.9 6.8L3 29l6.7-2.1c1.9 1 4.1 1.6 6.3 1.6 7 0 12.7-5.7 12.7-12.7C28.7 8.7 23 3 16 3z" fill="#fff"/><path d="M16 5.3c-5.7 0-10.4 4.6-10.4 10.4 0 2.2.7 4.3 2 6l-1.3 4.7 4.8-1.3c1.6 1 3.5 1.6 5.5 1.6h.4c5.6-.1 10.1-4.7 10.1-10.4 0-2.8-1.1-5.4-3-7.3-2-2-4.6-3.1-7.4-3.1z" fill="#25D366"/><path d="M21.5 18.6c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.2-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.6-2.1-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5-.1-.2-.7-1.7-1-2.3-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1.1 2.8 1.2 3c.1.2 2.1 3.2 5.1 4.4.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.9-.8 2.1-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.2-.6-.4z" fill="#fff"/></svg>
+  </a>
+
+  <!-- order modal -->
+  <sc-if value="{{ modalOpen }}" hint-placeholder-val="{{ false }}">
+    <div style="position:fixed;inset:0;z-index:100;background:rgba(10,9,8,0.6);display:flex;align-items:center;justify-content:center;padding:20px;animation:fadeIn .2s ease;" onClick="{{ closeOrderBg }}">
+      <div style="background:#F7F3EC;width:100%;max-width:460px;max-height:92vh;overflow:auto;box-shadow:0 30px 60px rgba(0,0,0,0.3);animation:slideUp .25s ease;border-radius:14px;" onClick="{{ stopProp }}">
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:22px 26px;border-bottom:1px solid rgba(20,19,17,0.1);">
+          <span style="font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:19px;">Confirm Your Order</span>
+          <span onClick="{{ closeOrder }}" style="cursor:pointer;font-size:22px;line-height:1;color:#6b6660;">×</span>
+        </div>
+        <div style="padding:24px 26px;display:flex;gap:14px;align-items:center;border-bottom:1px solid rgba(20,19,17,0.08);">
+          <div style="width:64px;height:80px;background:#EFEAE0;flex-shrink:0;overflow:hidden;border-radius:8px;">
+            <image-slot id="modal-thumb" shape="rect" placeholder="" src="{{ activeProduct.thumb }}" style="width:100%;height:100%;"></image-slot>
+          </div>
+          <div>
+            <div style="font-size:14.5px;font-weight:600;margin-bottom:4px;">{{ activeProduct.name }}</div>
+            <div style="font-size:15px;font-weight:700;color:#141311;">Tk. {{ activeProduct.price }}</div>
+          </div>
+        </div>
+        <div style="padding:24px 26px;display:flex;flex-direction:column;gap:16px;">
+          <label style="display:flex;flex-direction:column;gap:7px;">
+            <span style="font-size:12.5px;font-weight:600;color:#6b6660;">Full Name</span>
+            <input value="{{ form.name }}" onChange="{{ setField('name') }}" placeholder="e.g. Rahim Ahmed" style="border:1.5px solid rgba(20,19,17,0.15);padding:12px 14px;font-size:14px;font-family:inherit;outline:none;background:#fff;border-radius:6px;"/>
+          </label>
+          <label style="display:flex;flex-direction:column;gap:7px;">
+            <span style="font-size:12.5px;font-weight:600;color:#6b6660;">Phone Number</span>
+            <input value="{{ form.phone }}" onChange="{{ setField('phone') }}" placeholder="01XXX-XXXXXX" style="border:1.5px solid rgba(20,19,17,0.15);padding:12px 14px;font-size:14px;font-family:inherit;outline:none;background:#fff;border-radius:6px;"/>
+          </label>
+          <label style="display:flex;flex-direction:column;gap:7px;">
+            <span style="font-size:12.5px;font-weight:600;color:#6b6660;">Full Address</span>
+            <textarea value="{{ form.address }}" onChange="{{ setField('address') }}" placeholder="House, road, area, district" rows="2" style="border:1.5px solid rgba(20,19,17,0.15);padding:12px 14px;font-size:14px;font-family:inherit;outline:none;resize:none;background:#fff;border-radius:6px;"></textarea>
+          </label>
+          <div style="display:flex;align-items:center;justify-content:space-between;">
+            <span style="font-size:12.5px;font-weight:600;color:#6b6660;">Quantity</span>
+            <div style="display:flex;align-items:center;gap:14px;">
+              <button onClick="{{ decQty }}" style="width:32px;height:32px;border:1.5px solid rgba(20,19,17,0.15);background:#fff;font-size:16px;cursor:pointer;border-radius:6px;">−</button>
+              <span style="font-size:15px;font-weight:700;min-width:16px;text-align:center;">{{ form.qty }}</span>
+              <button onClick="{{ incQty }}" style="width:32px;height:32px;border:1.5px solid rgba(20,19,17,0.15);background:#fff;font-size:16px;cursor:pointer;border-radius:6px;">+</button>
+            </div>
+          </div>
+          <label style="display:flex;align-items:center;gap:10px;background:#EFEAE0;padding:14px 16px;cursor:pointer;border-radius:8px;">
+            <input type="checkbox" checked="{{ form.codConfirm }}" onChange="{{ toggleCod }}" style="width:17px;height:17px;accent-color:#141311;"/>
+            <span style="font-size:13px;font-weight:600;">I confirm this Cash on Delivery order</span>
+          </label>
+          <div style="display:flex;align-items:baseline;justify-content:space-between;padding-top:6px;border-top:1px solid rgba(20,19,17,0.1);">
+            <span style="font-size:13.5px;color:#6b6660;">Total ({{ form.qty }} pc)</span>
+            <span style="font-size:19px;font-weight:800;">Tk. {{ orderTotal }}</span>
+          </div>
+          <button onClick="{{ submitOrder }}" disabled="{{ submitDisabled }}" style="width:100%;background:#141311;color:#F7F3EC;border:none;padding:16px;font-size:14.5px;font-weight:700;letter-spacing:0.02em;cursor:pointer;opacity:{{ submitOpacity }};border-radius:6px;">Place Order, COD</button>
+          <sc-if value="{{ submitted }}" hint-placeholder-val="{{ false }}">
+            <div style="text-align:center;font-size:13.5px;color:#3f7a4d;font-weight:600;">✓ Order placed successfully! We will contact you shortly.</div>
+          </sc-if>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+const CATEGORIES = ['Shirt','Polo','Panjabi','T-Shirt','Blazer','Waistcoat','Pant','Shoe','Belt','Jacket','Hoodie','Accessories'];
+
+function mkProduct(id, name, category, price, originalPrice, discount) {
+  return { id, name, category, price, originalPrice, discount, thumb: '' };
+}
+
+const ALL_PRODUCTS = [
+  mkProduct(1, 'Slim Fit Oxford Shirt, Ivory', 'Shirt', 1690, 2190, 22),
+  mkProduct(2, 'Classic Panjabi, Charcoal', 'Panjabi', 2290, null, null),
+  mkProduct(3, 'Textured Polo, Olive', 'Polo', 1190, 1490, 20),
+  mkProduct(4, 'Tailored Blazer, Navy', 'Blazer', 5490, 6990, 21),
+  mkProduct(5, 'Wool Blend Overcoat, Black', 'Jacket', 4990, 6490, 23),
+  mkProduct(6, 'Quilted Waistcoat, Stone', 'Waistcoat', 2690, null, null),
+  mkProduct(7, 'Heavy Hoodie, Graphite', 'Hoodie', 1890, 2390, 21),
+  mkProduct(8, 'Leather Chelsea Boot, Brown', 'Shoe', 3290, 3990, 18),
+  mkProduct(9, 'Slim Chino Pant, Sand', 'Pant', 1390, 1790, 22),
+  mkProduct(10, 'Leather Belt, Espresso', 'Belt', 890, null, null),
+  mkProduct(11, 'Denim Jacket, Indigo', 'Jacket', 2990, 3690, 19),
+  mkProduct(12, 'Classic Derby Shoe, Black', 'Shoe', 3090, 3790, 18),
+  mkProduct(13, 'Printed Panjabi, Maroon', 'Panjabi', 2490, 2990, 17),
+  mkProduct(14, 'Graphic Tee, White', 'T-Shirt', 690, 890, 22),
+  mkProduct(15, 'Formal Trouser, Grey', 'Pant', 1590, null, null),
+  mkProduct(16, 'Structured Blazer, Charcoal', 'Blazer', 5990, null, null),
+  mkProduct(17, 'Leather Wallet, Black', 'Accessories', 990, 1290, 23),
+  mkProduct(18, 'Bomber Jacket, Olive', 'Jacket', 3490, 3990, 13),
+  mkProduct(19, 'Classic Polo, Navy', 'Polo', 1090, null, null),
+  mkProduct(20, 'Canvas Sneaker, White', 'Shoe', 2190, 2590, 15)
+];
+
+class Component extends DCLogic {
+  state = {
+    selectedCategories: ['All'],
+    onSaleOnly: false,
+    sortBy: 'featured',
+    modalOpen: false,
+    filtersOpen: false,
+    mobileSearchOpen: false,
+    activeProduct: null,
+    form: { name: '', phone: '', address: '', qty: 1, codConfirm: true },
+    submitted: false
+  };
+
+  toggleFilters = () => this.setState(s => ({ filtersOpen: !s.filtersOpen }));
+  toggleMobileSearch = () => this.setState(s => ({ mobileSearchOpen: !s.mobileSearchOpen }));
+  isSelected = (cat) => this.state.selectedCategories.includes(cat);
+  toggleCategory = (cat) => (e) => {
+    this.setState(s => {
+      if (cat === 'All') return { selectedCategories: ['All'] };
+      let sel = s.selectedCategories.filter(c => c !== 'All');
+      sel = sel.includes(cat) ? sel.filter(c => c !== cat) : [...sel, cat];
+      return { selectedCategories: sel.length ? sel : ['All'] };
+    });
+  };
+  toggleSaleOnly = () => this.setState(s => ({ onSaleOnly: !s.onSaleOnly }));
+  setSort = (e) => this.setState({ sortBy: e.target.value });
+
+  openOrder = (p) => this.setState({ modalOpen: true, activeProduct: p, submitted: false, form: { name: '', phone: '', address: '', qty: 1, codConfirm: true } });
+  closeOrder = () => this.setState({ modalOpen: false });
+  closeOrderBg = () => this.setState({ modalOpen: false });
+  stopProp = (e) => e.stopPropagation();
+  setField = (key) => (e) => this.setState(s => ({ form: { ...s.form, [key]: e.target.value } }));
+  incQty = () => this.setState(s => ({ form: { ...s.form, qty: s.form.qty + 1 } }));
+  decQty = () => this.setState(s => ({ form: { ...s.form, qty: Math.max(1, s.form.qty - 1) } }));
+  toggleCod = () => this.setState(s => ({ form: { ...s.form, codConfirm: !s.form.codConfirm } }));
+  submitOrder = () => {
+    const f = this.state.form;
+    if (!f.name || !f.phone || !f.address || !f.codConfirm) return;
+    this.setState({ submitted: true });
+  };
+
+  renderVals() {
+    let list = ALL_PRODUCTS.slice();
+    if (!this.state.selectedCategories.includes('All')) {
+      list = list.filter(p => this.state.selectedCategories.includes(p.category));
+    }
+    if (this.state.onSaleOnly) list = list.filter(p => p.discount);
+    if (this.state.sortBy === 'price-asc') list = list.slice().sort((a, b) => a.price - b.price);
+    else if (this.state.sortBy === 'price-desc') list = list.slice().sort((a, b) => b.price - a.price);
+    else if (this.state.sortBy === 'name-asc') list = list.slice().sort((a, b) => a.name.localeCompare(b.name));
+
+    const fmt = (n) => n.toLocaleString('en-US');
+    const visibleProducts = list.map(p => ({ ...p, price: fmt(p.price), originalPrice: p.originalPrice ? fmt(p.originalPrice) : null }));
+
+    const p = this.state.activeProduct || { name: '', price: 0, thumb: '' };
+    const f = this.state.form;
+    const submitDisabled = !(f.name && f.phone && f.address && f.codConfirm);
+
+    return {
+      categories: CATEGORIES,
+      isSelected: this.isSelected,
+      toggleCategory: this.toggleCategory,
+      onSaleOnly: this.state.onSaleOnly,
+      toggleSaleOnly: this.toggleSaleOnly,
+      sortBy: this.state.sortBy,
+      setSort: this.setSort,
+      visibleProducts,
+      resultCount: visibleProducts.length,
+      noResults: visibleProducts.length === 0,
+      modalOpen: this.state.modalOpen,
+      filtersOpen: this.state.filtersOpen,
+      toggleFilters: this.toggleFilters,
+      mobileSearchOpen: this.state.mobileSearchOpen,
+      toggleMobileSearch: this.toggleMobileSearch,
+      activeProduct: p,
+      form: f,
+      submitted: this.state.submitted,
+      submitDisabled,
+      submitOpacity: submitDisabled ? 0.5 : 1,
+      orderTotal: (parseInt(String(p.price).replace(/,/g, '')) * f.qty).toLocaleString('en-US'),
+      openOrder: this.openOrder, closeOrder: this.closeOrder, closeOrderBg: this.closeOrderBg,
+      stopProp: this.stopProp, setField: this.setField, incQty: this.incQty, decQty: this.decQty,
+      toggleCod: this.toggleCod, submitOrder: this.submitOrder
+    };
+  }
+}
+</script>
+</body>
+</html>

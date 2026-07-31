@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="./image-slot.js"></script>
+<style>
+  body{margin:0;background:#F7F3EC;}
+  *{box-sizing:border-box;}
+  ::selection{background:#141311;color:#F7F3EC;}
+  @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+  @keyframes slideUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+  .mega-trigger:hover .mega-panel{opacity:1 !important;visibility:visible !important;transform:translateX(-50%) translateY(0) !important;}
+  @media (max-width:1360px){
+    .hdr-search{width:150px !important;}
+    .hdr-phone-text{display:none !important;}
+  }
+  @media (max-width:1180px){
+    .hdr-search{display:none !important;}
+  }
+
+  /* ---- Mobile-first responsive overrides ---- */
+  .mobile-menu-btn{display:none;}
+  .mobile-search-btn{display:none;}
+  @media (max-width:900px){
+    .desktop-nav{display:none !important;}
+    .hdr-search{display:none !important;}
+    .hdr-track{display:none !important;}
+    .hdr-call{display:none !important;}
+    .mobile-search-btn{display:flex !important;}
+    .mobile-menu-btn{display:flex !important;order:99;}
+    .hdr-inner{padding:12px 16px !important;}
+    .brand-mark{font-size:16px !important;padding:6px 8px !important;}
+
+    .hero-sec{height:auto !important;min-height:78vh !important;padding:118px 20px 52px !important;display:flex;align-items:flex-end;}
+    .hero-inner{padding:0 !important;}
+    .hero-badge{margin-bottom:16px !important;}
+    .hero-title{font-size:clamp(32px,9vw,44px) !important;margin-bottom:14px !important;}
+    .hero-sub{font-size:15px !important;margin-bottom:26px !important;max-width:100% !important;}
+    .hero-ctas{flex-direction:column !important;align-items:stretch !important;gap:14px !important;width:100%;}
+    .hero-ctas button{width:100% !important;padding:16px 20px !important;}
+    .hero-ctas span{text-align:center;}
+
+    .sec-pad{padding-left:18px !important;padding-right:18px !important;}
+    .sec-head{flex-direction:column !important;align-items:flex-start !important;gap:10px !important;}
+
+    .cat-grid{grid-template-columns:repeat(3,1fr) !important;gap:12px !important;}
+    .cat-grid span{font-size:12px !important;}
+
+    .product-grid{grid-template-columns:repeat(2,1fr) !important;gap:14px !important;}
+    .product-card div[style*="padding:20px 20px 22px"]{padding:14px 14px 16px !important;}
+
+    .trust-grid{grid-template-columns:repeat(2,1fr) !important;}
+
+    .footer-grid{grid-template-columns:1fr 1fr !important;gap:28px !important;}
+    .footer-grid > div:first-child{grid-column:1/-1;}
+
+    .wa-fab{width:50px !important;height:50px !important;bottom:16px !important;right:16px !important;}
+    .wa-fab svg{width:24px !important;height:24px !important;}
+  }
+  @media (max-width:480px){
+    .cat-grid{grid-template-columns:repeat(2,1fr) !important;}
+    .product-grid{grid-template-columns:1fr 1fr !important;gap:10px !important;}
+    .footer-grid{grid-template-columns:1fr !important;}
+    .footer-grid > div:first-child{grid-column:auto;}
+  }
+</style>
+</helmet>
+
+<div style="font-family:'Manrope',sans-serif;background:#F7F3EC;color:#141311;min-height:100vh;">
+
+  <!-- announcement bar -->
+  <div style="background:#141311;color:#F7F3EC;text-align:center;padding:9px 16px;font-size:13px;letter-spacing:0.04em;font-weight:500;">
+    Cash on Delivery nationwide &nbsp;•&nbsp; Free delivery inside Dhaka on orders over Tk. 2,500
+  </div>
+
+  <!-- header -->
+  <header style="position:sticky;top:0;z-index:40;background:rgba(247,243,236,0.92);backdrop-filter:blur(10px);border-bottom:1px solid rgba(20,19,17,0.1);">
+    <div class="hdr-inner" style="max-width:1360px;margin:0 auto;padding:16px 24px;display:flex;align-items:center;justify-content:space-between;gap:14px;">
+      <div class="brand-mark" style="display:flex;align-items:center;gap:2px;flex-shrink:0;">
+        <div style="background:#141311;color:#F7F3EC;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:20px;letter-spacing:0.06em;padding:8px 10px;border-radius:4px;">MANZ</div>
+        <div style="font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:20px;letter-spacing:0.06em;color:#141311;padding:8px 4px;">LOOK</div>
+      </div>
+
+      <nav class="desktop-nav" style="position:relative;display:flex;align-items:center;gap:20px;flex:1;justify-content:flex-start;min-width:0;padding-left:48px;">
+        <div style="position:relative;" class="mega-trigger">
+          <span style="display:flex;align-items:center;gap:6px;font-size:14.5px;font-weight:700;letter-spacing:0.01em;cursor:pointer;color:#141311;">
+            Categories
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none"><path d="M5 8l7 8 7-8" stroke="#141311" stroke-width="2"/></svg>
+          </span>
+          <div class="mega-panel" style="position:absolute;top:100%;left:50%;transform:translateX(-50%);margin-top:18px;background:#F7F3EC;border:1px solid rgba(20,19,17,0.1);box-shadow:0 24px 48px rgba(20,19,17,0.14);padding:22px 26px;display:grid;grid-template-columns:repeat(3,150px);gap:10px 28px;border-radius:10px;opacity:0;visibility:hidden;transform:translateX(-50%) translateY(-6px);transition:opacity .18s,transform .18s,visibility .18s;">
+            <sc-for list="{{ categories }}" as="cat" hint-placeholder-count="12">
+              <span style="font-size:13.5px;font-weight:600;color:#141311;cursor:pointer;white-space:nowrap;padding:6px 4px;" style-hover="color:#6b6660;">{{ cat }}</span>
+            </sc-for>
+          </div>
+        </div>
+        <span style="font-size:14px;font-weight:600;cursor:pointer;white-space:nowrap;" style-hover="color:#6b6660;">New Arrivals</span>
+        <span style="font-size:14px;font-weight:600;cursor:pointer;white-space:nowrap;" style-hover="color:#6b6660;">Winter Collection</span>
+        <a href="Shop.dc.html" style="font-size:14px;font-weight:700;cursor:pointer;white-space:nowrap;text-decoration:none;color:#141311;border-bottom:1.5px solid #141311;padding-bottom:2px;">Shop All</a>
+      </nav>
+
+      <div style="display:flex;align-items:center;gap:20px;flex-shrink:0;">
+        <div class="hdr-search" style="display:flex;align-items:center;gap:9px;background:#fff;border:1px solid rgba(20,19,17,0.14);border-radius:8px;padding:9px 14px;width:280px;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" style="flex-shrink:0;"><circle cx="11" cy="11" r="7" stroke="#6b6660" stroke-width="1.8"/><line x1="21" y1="21" x2="16.5" y2="16.5" stroke="#6b6660" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <input placeholder="Search products…" style="border:none;outline:none;background:transparent;font-family:inherit;font-size:13.5px;color:#141311;width:100%;min-width:0;"/>
+        </div>
+        <span class="hdr-track" style="font-size:13px;font-weight:600;color:#141311;cursor:pointer;white-space:nowrap;border:1.5px solid #141311;border-radius:6px;padding:8px 14px;">Track Order</span>
+        <a href="tel:01887833589" class="hdr-call" style="display:flex;align-items:center;gap:6px;text-decoration:none;color:#141311;white-space:nowrap;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" style="flex-shrink:0;"><path d="M6.6 10.8c1.4 2.8 3.8 5.2 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z" fill="#141311"/></svg>
+          <span class="hdr-phone-text" style="font-size:13px;font-weight:600;">01887-833589</span>
+        </a>
+        <div class="mobile-search-btn" onClick="{{ toggleMenu }}" style="align-items:center;justify-content:center;width:40px;height:40px;cursor:pointer;flex-shrink:0;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke="#141311" stroke-width="1.8"/><line x1="21" y1="21" x2="16.5" y2="16.5" stroke="#141311" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </div>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" style="cursor:pointer;flex-shrink:0;"><path d="M6 8h12l-1 12H7L6 8z" stroke="#141311" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 8V6a3 3 0 016 0v2" stroke="#141311" stroke-width="1.8"/></svg>
+        <div class="mobile-menu-btn" onClick="{{ toggleMenu }}" style="align-items:center;justify-content:center;width:40px;height:40px;cursor:pointer;flex-shrink:0;">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M3 6h18M3 12h18M3 18h18" stroke="#141311" stroke-width="2" stroke-linecap="round"/></svg>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- mobile menu drawer -->
+  <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+    <div style="position:fixed;inset:0;z-index:110;background:rgba(10,9,8,0.55);animation:fadeIn .2s ease;" onClick="{{ toggleMenu }}">
+      <div style="position:absolute;top:0;right:0;bottom:0;width:82%;max-width:340px;background:#F7F3EC;box-shadow:-10px 0 40px rgba(0,0,0,0.25);padding:22px 22px 30px;overflow-y:auto;animation:slideUp .25s ease;" onClick="{{ stopProp }}">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:26px;">
+          <div style="display:flex;align-items:center;gap:2px;">
+            <div style="background:#141311;color:#F7F3EC;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:16px;letter-spacing:0.06em;padding:6px 8px;border-radius:4px;">MANZ</div>
+            <div style="font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:16px;letter-spacing:0.06em;color:#141311;padding:6px 4px;">LOOK</div>
+          </div>
+          <span onClick="{{ toggleMenu }}" style="cursor:pointer;font-size:26px;line-height:1;color:#6b6660;padding:4px 8px;">×</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:9px;background:#fff;border:1px solid rgba(20,19,17,0.14);border-radius:8px;padding:11px 14px;margin-bottom:26px;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" style="flex-shrink:0;"><circle cx="11" cy="11" r="7" stroke="#6b6660" stroke-width="1.8"/><line x1="21" y1="21" x2="16.5" y2="16.5" stroke="#6b6660" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <input placeholder="Search products…" style="border:none;outline:none;background:transparent;font-family:inherit;font-size:14px;color:#141311;width:100%;min-width:0;"/>
+        </div>
+        <a href="Shop.dc.html" style="display:block;text-decoration:none;color:#141311;font-size:16px;font-weight:700;padding:14px 4px;border-bottom:1px solid rgba(20,19,17,0.08);">Shop All</a>
+        <div style="display:block;color:#141311;font-size:16px;font-weight:700;padding:14px 4px;border-bottom:1px solid rgba(20,19,17,0.08);">New Arrivals</div>
+        <div style="display:block;color:#141311;font-size:16px;font-weight:700;padding:14px 4px;border-bottom:1px solid rgba(20,19,17,0.08);">Winter Collection</div>
+        <div style="font-size:12px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:#8f887a;margin:22px 0 14px;">Categories</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px 14px;">
+          <sc-for list="{{ categories }}" as="cat" hint-placeholder-count="12">
+            <span style="font-size:14px;font-weight:600;color:#141311;padding:9px 2px;border-bottom:1px solid rgba(20,19,17,0.06);">{{ cat }}</span>
+          </sc-for>
+        </div>
+        <div style="margin-top:26px;display:flex;flex-direction:column;gap:12px;">
+          <span style="font-size:14px;font-weight:700;color:#141311;text-align:center;border:1.5px solid #141311;border-radius:6px;padding:13px;">Track Order</span>
+          <a href="tel:01887833589" style="display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;background:#141311;color:#F7F3EC;border-radius:6px;padding:13px;font-size:14px;font-weight:700;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M6.6 10.8c1.4 2.8 3.8 5.2 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z" fill="#F7F3EC"/></svg>
+            01887-833589
+          </a>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <!-- hero -->
+  <section class="hero-sec" style="position:relative;height:640px;overflow:hidden;">
+    <image-slot id="hero-img" shape="rect" placeholder="Drop hero lifestyle photo (model in tailored fit)" src="https://st5.depositphotos.com/12982378/75382/i/450/depositphotos_753827342-stock-photo-three-handsome-men-pose-confidently.jpg" style="position:absolute;inset:0;width:100%;height:100%;"></image-slot>
+    <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,9,8,0.15) 0%,rgba(10,9,8,0.15) 40%,rgba(10,9,8,0.82) 100%),linear-gradient(90deg,rgba(10,9,8,0.72) 0%,rgba(10,9,8,0.38) 46%,rgba(10,9,8,0.08) 75%);pointer-events:none;"></div>
+    <div class="hero-inner" style="position:relative;max-width:1360px;margin:0 auto;height:100%;padding:0 32px;display:flex;flex-direction:column;justify-content:center;pointer-events:none;width:100%;">
+      <div class="hero-badge" style="pointer-events:auto;display:flex;align-items:center;gap:10px;margin-bottom:26px;">
+        <span style="width:7px;height:7px;border-radius:50%;background:#F7F3EC;display:inline-block;"></span>
+        <span style="font-size:12px;font-weight:700;letter-spacing:0.22em;text-transform:uppercase;color:#F7F3EC;">Winter Collection 2026</span>
+      </div>
+      <h1 class="hero-title" style="pointer-events:auto;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(40px,5.4vw,76px);line-height:1.03;color:#F7F3EC;margin:0 0 22px;max-width:700px;letter-spacing:-0.015em;">Premium Clothing<br/>for Modern Bangladeshi Man</h1>
+      <p class="hero-sub" style="pointer-events:auto;font-size:17.5px;color:rgba(247,243,236,0.78);max-width:440px;margin:0 0 38px;line-height:1.6;font-weight:400;">Premium shirts, panjabi &amp; blazers, cut sharp, priced fair, delivered anywhere with Cash on Delivery.</p>
+      <div class="hero-ctas" style="pointer-events:auto;display:flex;align-items:center;gap:28px;">
+        <button style="background:#F7F3EC;color:#141311;border:none;padding:17px 34px;font-size:13.5px;font-weight:700;letter-spacing:0.04em;text-transform:uppercase;cursor:pointer;transition:background .2s;border-radius:6px;" style-hover="background:#141311;color:#F7F3EC;">Shop New Arrivals</button>
+        <span style="font-size:13.5px;font-weight:700;letter-spacing:0.02em;color:#F7F3EC;cursor:pointer;border-bottom:1.5px solid rgba(247,243,236,0.4);padding-bottom:3px;" style-hover="border-color:#F7F3EC;">View Winter Collection →</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- category strip -->
+  <section class="sec-pad" style="max-width:1360px;margin:0 auto;padding:80px 32px 24px;">
+    <div class="sec-head" style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:34px;">
+      <div>
+        <span style="font-size:12px;font-weight:700;letter-spacing:0.18em;color:#141311;text-transform:uppercase;">Explore</span>
+        <h2 style="font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:28px;margin:6px 0 0;">Shop by Category</h2>
+      </div>
+      <span style="font-size:13.5px;font-weight:600;color:#141311;cursor:pointer;border-bottom:1px solid #141311;">View All Categories →</span>
+    </div>
+    <div class="cat-grid" style="display:grid;grid-template-columns:repeat(6,1fr);gap:20px;">
+      <sc-for list="{{ categoryTiles }}" as="tile" hint-placeholder-count="6">
+        <div style="cursor:pointer;text-align:center;transition:transform .2s;" class="cat-tile" style-hover="transform:translateY(-3px);box-shadow:0 8px 20px rgba(20,19,17,0.1);">
+          <div style="width:100%;aspect-ratio:1;overflow:hidden;margin-bottom:14px;background:#EAE4D6;border:1px solid rgba(20,19,17,0.06);border-radius:12px;">
+            <image-slot id="cat-{{ tile.id }}" shape="rect" placeholder="Add photo" style="width:100%;height:100%;"></image-slot>
+          </div>
+          <span style="font-size:13.5px;font-weight:600;letter-spacing:0.01em;">{{ tile.name }}</span>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <!-- new arrivals -->
+  <section style="max-width:1360px;margin:0 auto;padding:70px 32px;">
+    <div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:38px;">
+      <div>
+        <span style="font-size:12px;font-weight:700;letter-spacing:0.18em;color:#141311;text-transform:uppercase;">Just In</span>
+        <h2 style="font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:34px;margin:8px 0 0;letter-spacing:-0.01em;">New Arrivals</h2>
+      </div>
+      <span style="font-size:14px;font-weight:600;border-bottom:1px solid #141311;cursor:pointer;white-space:nowrap;"><a href="Shop.dc.html" style="color:#141311;text-decoration:none;">View All →</a></span>
+    </div>
+    <div class="product-grid" style="display:grid;grid-template-columns:repeat(4,1fr);gap:28px;">
+      <sc-for list="{{ newArrivals }}" as="p" hint-placeholder-count="8">
+        <div style="background:#fff;border:1px solid rgba(20,19,17,0.07);box-shadow:0 1px 2px rgba(20,19,17,0.04);transition:box-shadow .25s,transform .25s;border-radius:14px;overflow:hidden;" class="product-card" style-hover="box-shadow:0 22px 40px rgba(20,19,17,0.13);transform:translateY(-5px);">
+          <div style="position:relative;aspect-ratio:3/4;overflow:hidden;background:#EFEAE0;">
+            <image-slot id="new-{{ p.id }}" shape="rect" placeholder="{{ p.name }}" style="width:100%;height:100%;"></image-slot>
+            <sc-if value="{{ p.discount }}" hint-placeholder-val="{{ true }}">
+              <span style="position:absolute;top:14px;left:14px;background:#141311;color:#F7F3EC;font-size:11px;font-weight:700;padding:5px 10px;letter-spacing:0.03em;border-radius:5px;">-{{ p.discount }}%</span>
+            </sc-if>
+          </div>
+          <div style="padding:20px 20px 22px;">
+            <div style="font-size:11px;font-weight:700;color:#6b6660;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:8px;">{{ p.category }}</div>
+            <div style="font-size:15.5px;font-weight:600;margin-bottom:12px;line-height:1.35;color:#141311;">{{ p.name }}</div>
+            <div style="display:flex;align-items:baseline;gap:9px;margin-bottom:18px;">
+              <span style="font-size:17px;font-weight:700;color:#141311;">Tk. {{ p.price }}</span>
+              <sc-if value="{{ p.originalPrice }}" hint-placeholder-val="{{ true }}">
+                <span style="font-size:13px;color:#a39c8f;text-decoration:line-through;">Tk. {{ p.originalPrice }}</span>
+              </sc-if>
+            </div>
+            <button onClick="{{ openOrder(p) }}" style="width:100%;background:#141311;color:#F7F3EC;border:none;padding:17px;font-size:14.5px;font-weight:700;letter-spacing:0.04em;text-transform:uppercase;cursor:pointer;transition:background .2s,color .2s;border-radius:6px;display:flex;align-items:center;justify-content:center;gap:9px;" style-hover="background:#2b2926;">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M6 8h12l-1 12H7L6 8z" stroke="#F7F3EC" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 8V6a3 3 0 016 0v2" stroke="#F7F3EC" stroke-width="1.8"/></svg>
+              Add to Cart
+            </button>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+    <div style="text-align:center;margin-top:44px;">
+      <a href="Shop.dc.html" style="display:inline-block;background:#141311;color:#F7F3EC;text-decoration:none;padding:16px 40px;font-size:13.5px;font-weight:700;letter-spacing:0.05em;text-transform:uppercase;border-radius:6px;transition:background .2s;">Shop All Products</a>
+    </div>
+  </section>
+
+  <!-- winter collection -->
+  <section class="sec-pad" style="background:#141311;padding:76px 32px;">
+    <div style="max-width:1360px;margin:0 auto;">
+      <div class="sec-head" style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:38px;">
+        <div>
+          <span style="font-size:12px;font-weight:700;letter-spacing:0.18em;color:#F7F3EC;text-transform:uppercase;">Featured</span>
+          <h2 style="font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:34px;margin:8px 0 0;color:#F7F3EC;letter-spacing:-0.01em;">Winter Collection</h2>
+        </div>
+        <span style="font-size:14px;font-weight:600;border-bottom:1px solid #F7F3EC;cursor:pointer;color:#F7F3EC;white-space:nowrap;">View All →</span>
+      </div>
+      <div class="product-grid" style="display:grid;grid-template-columns:repeat(4,1fr);gap:28px;">
+        <sc-for list="{{ winterCollection }}" as="p" hint-placeholder-count="4">
+          <div style="background:#1E1C19;border:1px solid rgba(247,243,236,0.08);transition:box-shadow .25s,transform .25s;border-radius:14px;overflow:hidden;" class="product-card" style-hover="transform:translateY(-5px);box-shadow:0 22px 40px rgba(0,0,0,0.35);">
+            <div style="position:relative;aspect-ratio:3/4;overflow:hidden;background:#28251F;">
+              <image-slot id="winter-{{ p.id }}" shape="rect" placeholder="{{ p.name }}" style="width:100%;height:100%;background:#24211D;"></image-slot>
+              <sc-if value="{{ p.discount }}" hint-placeholder-val="{{ true }}">
+                <span style="position:absolute;top:14px;left:14px;background:#F7F3EC;color:#141311;font-size:11px;font-weight:700;padding:5px 10px;letter-spacing:0.03em;border-radius:5px;">-{{ p.discount }}%</span>
+              </sc-if>
+            </div>
+            <div style="padding:20px 20px 22px;">
+              <div style="font-size:11px;font-weight:700;color:#a39c8f;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:8px;">{{ p.category }}</div>
+              <div style="font-size:15.5px;font-weight:600;margin-bottom:12px;line-height:1.35;color:#F7F3EC;">{{ p.name }}</div>
+              <div style="display:flex;align-items:baseline;gap:9px;margin-bottom:18px;">
+                <span style="font-size:17px;font-weight:700;color:#F7F3EC;">Tk. {{ p.price }}</span>
+                <sc-if value="{{ p.originalPrice }}" hint-placeholder-val="{{ true }}">
+                  <span style="font-size:13px;color:#71695c;text-decoration:line-through;">Tk. {{ p.originalPrice }}</span>
+                </sc-if>
+              </div>
+              <button onClick="{{ openOrder(p) }}" style="width:100%;background:#F7F3EC;color:#141311;border:none;padding:17px;font-size:14.5px;font-weight:700;letter-spacing:0.04em;text-transform:uppercase;cursor:pointer;transition:background .2s;border-radius:6px;display:flex;align-items:center;justify-content:center;gap:9px;" style-hover="background:#141311;color:#F7F3EC;">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M6 8h12l-1 12H7L6 8z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 8V6a3 3 0 016 0v2" stroke="currentColor" stroke-width="1.8"/></svg>
+                Add to Cart
+              </button>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <!-- trust section -->
+  <section class="sec-pad" style="max-width:1360px;margin:0 auto;padding:84px 32px;">
+    <div style="text-align:center;margin-bottom:52px;">
+      <span style="font-size:12px;font-weight:700;letter-spacing:0.18em;color:#141311;text-transform:uppercase;">Why Manz Look</span>
+      <h2 style="font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:32px;margin:10px 0 0;letter-spacing:-0.01em;">Trusted by shoppers across Bangladesh</h2>
+    </div>
+    <div class="trust-grid" style="display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(20,19,17,0.08);border:1px solid rgba(20,19,17,0.08);border-radius:12px;overflow:hidden;">
+      <sc-for list="{{ trustPoints }}" as="t" hint-placeholder-count="4">
+        <div style="background:#F7F3EC;padding:36px 28px;transition:background .2s;" style-hover="background:#EFEAE0;">
+          <div style="width:40px;height:40px;margin-bottom:20px;" dangerouslySetInnerHTML="{{ t.iconHtml }}"></div>
+          <div style="font-size:16px;font-weight:700;margin-bottom:9px;letter-spacing:-0.005em;">{{ t.title }}</div>
+          <div style="font-size:13.5px;color:#6b6660;line-height:1.55;">{{ t.desc }}</div>
+        </div>
+      </sc-for>
+    </div>
+    <div style="margin-top:40px;display:flex;align-items:center;justify-content:center;gap:10px;font-size:13.5px;color:#6b6660;">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M12 2l3 6 6.5 1-4.8 4.6L18 20l-6-3.4L6 20l1.3-6.4L2.5 9l6.5-1z" fill="#141311"/></svg>
+      Physical Outlet: Gazipur, Gazipur, Bangladesh, 1710
+    </div>
+  </section>
+
+  <!-- footer -->
+  <footer class="sec-pad" style="background:#141311;color:#F7F3EC;padding:64px 32px 28px;">
+    <div style="max-width:1360px;margin:0 auto;">
+      <div class="footer-grid" style="display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:40px;padding-bottom:44px;border-bottom:1px solid rgba(247,243,236,0.12);">
+        <div>
+          <div style="display:flex;align-items:center;gap:2px;margin-bottom:18px;">
+            <div style="background:#F7F3EC;color:#141311;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:18px;letter-spacing:0.06em;padding:7px 9px;border-radius:4px;">MANZ</div>
+            <div style="font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:18px;letter-spacing:0.06em;color:#F7F3EC;padding:7px 4px;">LOOK</div>
+          </div>
+          <p style="font-size:13.5px;color:#a39c8f;line-height:1.6;max-width:280px;margin:0 0 22px;">Sharp menswear for the modern Bangladeshi man. Shirts, panjabi, blazers &amp; more, delivered nationwide.</p>
+          <div style="display:flex;gap:14px;">
+            <sc-for list="{{ socials }}" as="s" hint-placeholder-count="4">
+              <div style="width:36px;height:36px;border:1px solid rgba(247,243,236,0.2);display:flex;align-items:center;justify-content:center;cursor:pointer;border-radius:8px;" style-hover="border-color:#F7F3EC;" dangerouslySetInnerHTML="{{ s.iconHtml }}"></div>
+            </sc-for>
+          </div>
+        </div>
+        <div>
+          <div style="font-size:13px;font-weight:700;letter-spacing:0.05em;text-transform:uppercase;color:#8f887a;margin-bottom:18px;">Company</div>
+          <div style="display:flex;flex-direction:column;gap:12px;">
+            <sc-for list="{{ legalLinks }}" as="l" hint-placeholder-count="5">
+              <a href="#" style="font-size:13.5px;color:#d8d3c8;text-decoration:none;" style-hover="color:#F7F3EC;">{{ l }}</a>
+            </sc-for>
+          </div>
+        </div>
+        <div>
+          <div style="font-size:13px;font-weight:700;letter-spacing:0.05em;text-transform:uppercase;color:#8f887a;margin-bottom:18px;">Contact</div>
+          <div style="display:flex;flex-direction:column;gap:12px;font-size:13.5px;color:#d8d3c8;">
+            <span>01887-833589</span>
+            <span>menzlook.com</span>
+            <span>Gazipur, Gazipur, Bangladesh, 1710</span>
+          </div>
+        </div>
+        <div>
+          <div style="font-size:13px;font-weight:700;letter-spacing:0.05em;text-transform:uppercase;color:#8f887a;margin-bottom:18px;">Payment Methods</div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;">
+            <sc-for list="{{ paymentMethods }}" as="pm" hint-placeholder-count="5">
+              <div style="background:rgba(247,243,236,0.08);padding:8px 12px;font-size:12px;font-weight:600;color:#d8d3c8;border-radius:5px;">{{ pm }}</div>
+            </sc-for>
+          </div>
+        </div>
+      </div>
+      <div style="padding-top:24px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+        <span style="font-size:12.5px;color:#71695c;">© 2026 Manz Look. All rights reserved.</span>
+        <span style="font-size:11.5px;color:#5c5548;">Powered by ZTEC Group</span>
+      </div>
+    </div>
+  </footer>
+
+  <a href="https://wa.me/8801887833589" target="_blank" rel="noopener" class="wa-fab" style="position:fixed;bottom:26px;right:26px;z-index:90;width:58px;height:58px;background:#25D366;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 22px rgba(20,19,17,0.3);text-decoration:none;transition:transform .2s;" style-hover="transform:scale(1.08);">
+    <svg width="30" height="30" viewBox="0 0 32 32" fill="none"><path d="M16 3C9 3 3.3 8.7 3.3 15.7c0 2.5.7 4.8 1.9 6.8L3 29l6.7-2.1c1.9 1 4.1 1.6 6.3 1.6 7 0 12.7-5.7 12.7-12.7C28.7 8.7 23 3 16 3z" fill="#fff"/><path d="M16 5.3c-5.7 0-10.4 4.6-10.4 10.4 0 2.2.7 4.3 2 6l-1.3 4.7 4.8-1.3c1.6 1 3.5 1.6 5.5 1.6h.4c5.6-.1 10.1-4.7 10.1-10.4 0-2.8-1.1-5.4-3-7.3-2-2-4.6-3.1-7.4-3.1z" fill="#25D366"/><path d="M21.5 18.6c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.2-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.6-2.1-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5-.1-.2-.7-1.7-1-2.3-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1.1 2.8 1.2 3c.1.2 2.1 3.2 5.1 4.4.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.9-.8 2.1-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.2-.6-.4z" fill="#fff"/></svg>
+  </a>
+
+  <!-- order modal -->
+  <sc-if value="{{ modalOpen }}" hint-placeholder-val="{{ false }}">
+    <div style="position:fixed;inset:0;z-index:100;background:rgba(10,9,8,0.6);display:flex;align-items:center;justify-content:center;padding:20px;animation:fadeIn .2s ease;" onClick="{{ closeOrderBg }}">
+      <div style="background:#F7F3EC;width:100%;max-width:460px;max-height:92vh;overflow:auto;box-shadow:0 30px 60px rgba(0,0,0,0.3);animation:slideUp .25s ease;border-radius:14px;" onClick="{{ stopProp }}">
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:22px 26px;border-bottom:1px solid rgba(20,19,17,0.1);">
+          <span style="font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:19px;">Confirm Your Order</span>
+          <span onClick="{{ closeOrder }}" style="cursor:pointer;font-size:22px;line-height:1;color:#6b6660;">×</span>
+        </div>
+        <div style="padding:24px 26px;display:flex;gap:14px;align-items:center;border-bottom:1px solid rgba(20,19,17,0.08);">
+          <div style="width:64px;height:80px;background:#EFEAE0;flex-shrink:0;overflow:hidden;border-radius:8px;">
+            <image-slot id="modal-thumb" shape="rect" placeholder="" src="{{ activeProduct.thumb }}" style="width:100%;height:100%;"></image-slot>
+          </div>
+          <div>
+            <div style="font-size:14.5px;font-weight:600;margin-bottom:4px;">{{ activeProduct.name }}</div>
+            <div style="font-size:15px;font-weight:700;color:#141311;">Tk. {{ activeProduct.price }}</div>
+          </div>
+        </div>
+        <div style="padding:24px 26px;display:flex;flex-direction:column;gap:16px;">
+          <label style="display:flex;flex-direction:column;gap:7px;">
+            <span style="font-size:12.5px;font-weight:600;color:#6b6660;">Full Name</span>
+            <input value="{{ form.name }}" onChange="{{ setField('name') }}" placeholder="e.g. Rahim Ahmed" style="border:1.5px solid rgba(20,19,17,0.15);padding:12px 14px;font-size:14px;font-family:inherit;outline:none;background:#fff;border-radius:6px;"/>
+          </label>
+          <label style="display:flex;flex-direction:column;gap:7px;">
+            <span style="font-size:12.5px;font-weight:600;color:#6b6660;">Phone Number</span>
+            <input value="{{ form.phone }}" onChange="{{ setField('phone') }}" placeholder="01XXX-XXXXXX" style="border:1.5px solid rgba(20,19,17,0.15);padding:12px 14px;font-size:14px;font-family:inherit;outline:none;background:#fff;border-radius:6px;"/>
+          </label>
+          <label style="display:flex;flex-direction:column;gap:7px;">
+            <span style="font-size:12.5px;font-weight:600;color:#6b6660;">Full Address</span>
+            <textarea value="{{ form.address }}" onChange="{{ setField('address') }}" placeholder="House, road, area, district" rows="2" style="border:1.5px solid rgba(20,19,17,0.15);padding:12px 14px;font-size:14px;font-family:inherit;outline:none;resize:none;background:#fff;border-radius:6px;"></textarea>
+          </label>
+          <div style="display:flex;align-items:center;justify-content:space-between;">
+            <span style="font-size:12.5px;font-weight:600;color:#6b6660;">Quantity</span>
+            <div style="display:flex;align-items:center;gap:14px;">
+              <button onClick="{{ decQty }}" style="width:32px;height:32px;border:1.5px solid rgba(20,19,17,0.15);background:#fff;font-size:16px;cursor:pointer;border-radius:6px;">−</button>
+              <span style="font-size:15px;font-weight:700;min-width:16px;text-align:center;">{{ form.qty }}</span>
+              <button onClick="{{ incQty }}" style="width:32px;height:32px;border:1.5px solid rgba(20,19,17,0.15);background:#fff;font-size:16px;cursor:pointer;border-radius:6px;">+</button>
+            </div>
+          </div>
+          <label style="display:flex;align-items:center;gap:10px;background:#EFEAE0;padding:14px 16px;cursor:pointer;border-radius:8px;">
+            <input type="checkbox" checked="{{ form.codConfirm }}" onChange="{{ toggleCod }}" style="width:17px;height:17px;accent-color:#141311;"/>
+            <span style="font-size:13px;font-weight:600;">I confirm this Cash on Delivery order</span>
+          </label>
+          <div style="display:flex;align-items:baseline;justify-content:space-between;padding-top:6px;border-top:1px solid rgba(20,19,17,0.1);">
+            <span style="font-size:13.5px;color:#6b6660;">Total ({{ form.qty }} pc)</span>
+            <span style="font-size:19px;font-weight:800;">Tk. {{ orderTotal }}</span>
+          </div>
+          <button onClick="{{ submitOrder }}" disabled="{{ submitDisabled }}" style="width:100%;background:#141311;color:#F7F3EC;border:none;padding:16px;font-size:14.5px;font-weight:700;letter-spacing:0.02em;cursor:pointer;opacity:{{ submitOpacity }};border-radius:6px;">Place Order, COD</button>
+          <sc-if value="{{ submitted }}" hint-placeholder-val="{{ false }}">
+            <div style="text-align:center;font-size:13.5px;color:#3f7a4d;font-weight:600;">✓ Order placed successfully! We will contact you shortly.</div>
+          </sc-if>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+const CATEGORIES = ['Shirt','Polo','Panjabi','T-Shirt','Blazer','Waistcoat','Pant','Shoe','Belt','Jacket','Hoodie','Accessories'];
+
+const ICON = {
+  track: '<svg width="42" height="42" viewBox="0 0 24 24" fill="none"><rect x="3" y="7" width="13" height="10" rx="1" stroke="#141311" stroke-width="1.6"/><path d="M16 10h3l2 3v4h-5v-7z" stroke="#141311" stroke-width="1.6"/><circle cx="7.5" cy="18.5" r="1.6" fill="#141311"/><circle cx="17.5" cy="18.5" r="1.6" fill="#141311"/></svg>',
+  delivery: '<svg width="42" height="42" viewBox="0 0 24 24" fill="none"><path d="M4 4h13v11H4z" stroke="#141311" stroke-width="1.6"/><path d="M17 9h3l2 3v3h-5V9z" stroke="#141311" stroke-width="1.6"/><circle cx="8" cy="18.5" r="1.6" fill="#141311"/><circle cx="18" cy="18.5" r="1.6" fill="#141311"/></svg>',
+  cod: '<svg width="42" height="42" viewBox="0 0 24 24" fill="none"><rect x="2.5" y="6" width="19" height="13" rx="1.5" stroke="#141311" stroke-width="1.6"/><circle cx="12" cy="12.5" r="3" stroke="#141311" stroke-width="1.6"/></svg>',
+  returns: '<svg width="42" height="42" viewBox="0 0 24 24" fill="none"><path d="M4 12a8 8 0 1 1 2.6 5.9" stroke="#141311" stroke-width="1.6" stroke-linecap="round"/><path d="M4 8v4h4" stroke="#141311" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  fb: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M15 8.5h2V5.3c-.35-.05-1.55-.15-2.95-.15-2.9 0-4.9 1.75-4.9 4.95V13H6.5v3.6h2.65V23H13v-6.4h2.75L16.15 13H13v-2.55c0-1.05.3-1.95 2-1.95z" fill="#F7F3EC"/></svg>',
+  ig: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="5" stroke="#F7F3EC" stroke-width="1.6"/><circle cx="12" cy="12" r="4" stroke="#F7F3EC" stroke-width="1.6"/><circle cx="17.3" cy="6.7" r="1.1" fill="#F7F3EC"/></svg>',
+  tiktok: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M14 3v11.5a3 3 0 1 1-2.2-2.9" stroke="#F7F3EC" stroke-width="1.6" stroke-linecap="round"/><path d="M14 3c.3 2.3 2 4 4.5 4.2" stroke="#F7F3EC" stroke-width="1.6" stroke-linecap="round"/></svg>',
+  yt: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none"><rect x="2.5" y="6" width="19" height="12" rx="3" stroke="#F7F3EC" stroke-width="1.6"/><path d="M10.5 9.5v5l4.5-2.5-4.5-2.5z" fill="#F7F3EC"/></svg>'
+};
+
+function mkProduct(id, name, category, price, originalPrice, discount) {
+  return { id, name, category, price, originalPrice, discount, thumb: '' };
+}
+
+class Component extends DCLogic {
+  state = {
+    modalOpen: false,
+    menuOpen: false,
+    activeProduct: null,
+    form: { name: '', phone: '', address: '', qty: 1, codConfirm: true },
+    submitted: false
+  };
+
+  toggleMenu = () => this.setState(s => ({ menuOpen: !s.menuOpen }));
+
+  openOrder = (p) => {
+    this.setState({ modalOpen: true, activeProduct: p, submitted: false, form: { name: '', phone: '', address: '', qty: 1, codConfirm: true } });
+  };
+  closeOrder = () => this.setState({ modalOpen: false });
+  closeOrderBg = () => this.setState({ modalOpen: false });
+  stopProp = (e) => e.stopPropagation();
+  setField = (key) => (e) => this.setState(s => ({ form: { ...s.form, [key]: e.target.value } }));
+  incQty = () => this.setState(s => ({ form: { ...s.form, qty: s.form.qty + 1 } }));
+  decQty = () => this.setState(s => ({ form: { ...s.form, qty: Math.max(1, s.form.qty - 1) } }));
+  toggleCod = () => this.setState(s => ({ form: { ...s.form, codConfirm: !s.form.codConfirm } }));
+  submitOrder = () => {
+    const f = this.state.form;
+    if (!f.name || !f.phone || !f.address || !f.codConfirm) return;
+    this.setState({ submitted: true });
+  };
+
+  renderVals() {
+    const p = this.state.activeProduct || { name: '', price: 0, thumb: '' };
+    const f = this.state.form;
+    const submitDisabled = !(f.name && f.phone && f.address && f.codConfirm);
+    return {
+      categories: CATEGORIES,
+      categoryTiles: CATEGORIES.slice(0, 6).map((name, i) => ({ id: i, name })),
+      newArrivals: [
+        mkProduct(1, 'Slim Fit Oxford Shirt, Ivory', 'Shirt', '1,690', '2,190', 22),
+        mkProduct(2, 'Classic Panjabi, Charcoal', 'Panjabi', '2,290', null, null),
+        mkProduct(3, 'Textured Polo, Olive', 'Polo', '1,190', '1,490', 20),
+        mkProduct(4, 'Tailored Blazer, Navy', 'Blazer', '5,490', '6,990', 21),
+        mkProduct(9, 'Slim Chino Pant, Sand', 'Pant', '1,390', '1,790', 22),
+        mkProduct(10, 'Leather Belt, Espresso', 'Belt', '890', null, null),
+        mkProduct(11, 'Denim Jacket, Indigo', 'Jacket', '2,990', '3,690', 19),
+        mkProduct(12, 'Classic Derby Shoe, Black', 'Shoe', '3,090', '3,790', 18)
+      ],
+      winterCollection: [
+        mkProduct(5, 'Wool Blend Overcoat, Black', 'Jacket', '4,990', '6,490', 23),
+        mkProduct(6, 'Quilted Waistcoat, Stone', 'Waistcoat', '2,690', null, null),
+        mkProduct(7, 'Heavy Hoodie, Graphite', 'Hoodie', '1,890', '2,390', 21),
+        mkProduct(8, 'Leather Chelsea Boot, Brown', 'Shoe', '3,290', '3,990', 18)
+      ],
+      trustPoints: [
+        { title: 'Order Tracking', desc: 'Track your order status in real time from confirmation to doorstep.', iconHtml: { __html: ICON.track } },
+        { title: 'Cash on Delivery', desc: 'Cash on Delivery available nationwide, pay when you receive.', iconHtml: { __html: ICON.cod } },
+        { title: 'Fast Delivery', desc: '1-2 days inside Dhaka, 3-5 days nationwide via trusted courier.', iconHtml: { __html: ICON.delivery } },
+        { title: 'Easy Returns', desc: '7-day easy return & exchange policy on all unworn items.', iconHtml: { __html: ICON.returns } }
+      ],
+      socials: [
+        { iconHtml: { __html: ICON.fb } }, { iconHtml: { __html: ICON.ig } },
+        { iconHtml: { __html: ICON.tiktok } }, { iconHtml: { __html: ICON.yt } }
+      ],
+      legalLinks: ['About Us', 'Contact Us', 'Privacy Policy', 'Terms & Conditions', 'Refund Policy'],
+      paymentMethods: ['bKash', 'Nagad', 'Rocket', 'COD', 'Visa/MC'],
+      modalOpen: this.state.modalOpen,
+      menuOpen: this.state.menuOpen,
+      toggleMenu: this.toggleMenu,
+      activeProduct: p,
+      form: f,
+      submitted: this.state.submitted,
+      submitDisabled,
+      submitOpacity: submitDisabled ? 0.5 : 1,
+      orderTotal: (parseInt(String(p.price).replace(/,/g, '')) * f.qty).toLocaleString('en-US'),
+      openOrder: this.openOrder, closeOrder: this.closeOrder, closeOrderBg: this.closeOrderBg,
+      stopProp: this.stopProp, setField: this.setField, incQty: this.incQty, decQty: this.decQty,
+      toggleCod: this.toggleCod, submitOrder: this.submitOrder
+    };
+  }
+}
+</script>
+</body>
+</html>
